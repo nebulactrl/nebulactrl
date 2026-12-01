@@ -1,10 +1,9 @@
 import "@xyflow/react/dist/style.css";
 import {
-	applyNodeChanges,
 	ConnectionMode,
 	type FinalConnectionState,
 	MiniMap,
-	type NodeChange,
+	type NodeChangeset,
 	type NodeMouseHandler,
 	type NodeTypes,
 	type OnMoveEnd,
@@ -12,7 +11,7 @@ import {
 	ReactFlow,
 	ReactFlowProvider,
 	useReactFlow,
-	useStore,
+	useViewportStore,
 } from "@xyflow/react";
 import { useReducedMotion } from "motion/react";
 import {
@@ -130,7 +129,8 @@ const nodeTypes = {
 } satisfies NodeTypes;
 const edgeTypes = { link: ServiceEdge };
 
-const FIT_OPTIONS = { padding: 0.3, maxZoom: 1 } as const;
+// xyflow 13 reads a bare number as pixels; 11.5% is the old 0.3 padding.
+const FIT_OPTIONS = { padding: "11.5%", maxZoom: 1 } as const;
 /** The toast that offers to undo an Arrange: a second Arrange replaces it. */
 const ARRANGE_TOAST = "canvas-arrange";
 /** Held to add a card to the selection. A module constant: ReactFlow compares it by identity. */
@@ -394,8 +394,8 @@ function CanvasInner({
 	const arranging = useRef(false);
 
 	const onNodesChange = useCallback(
-		(changes: NodeChange<AppNode>[]) =>
-			setNodes((current) => applyNodeChanges(changes, current)),
+		(changes: NodeChangeset<AppNode>) =>
+			setNodes((current) => changes.applyTo(current)),
 		[],
 	);
 
@@ -510,7 +510,7 @@ function CanvasInner({
 		if (matchIds === null || matchIds.size === 0) return;
 		void rf.fitView({
 			nodes: [...matchIds].map((id) => ({ id })),
-			padding: 0.3,
+			padding: "11.5%",
 			maxZoom: 1,
 			duration: 300,
 		});
@@ -1402,7 +1402,7 @@ function CanvasInner({
 				case "zoom-group":
 					void rf.fitView({
 						nodes: [{ id: groupNodeId(action.groupId) }],
-						padding: 0.2,
+						padding: "8.3%",
 						maxZoom: 1,
 						duration: reduced ? 0 : 300,
 					});
@@ -1516,7 +1516,7 @@ function CanvasInner({
 	const [startViewport] = useState(() =>
 		initialViewport(saved.layout.viewport, window.innerWidth),
 	);
-	const canvasWidth = useStore((state) => state.width);
+	const canvasWidth = useViewportStore((state) => state.width);
 	const mode = chromeModeFor(canvasWidth, inspectorPx);
 	const chromeRight = inspectorPx > 0 ? inspectorPx + 12 : 12;
 	const search = searchOpen ? (
@@ -1634,7 +1634,7 @@ function CanvasInner({
 
 						<ReactFlow<AppNode, LinkFlowEdge>
 							className="absolute inset-0 z-[1] bg-transparent!"
-							colorMode="dark"
+							forceColorMode="dark"
 							nodes={nodes}
 							edges={edges}
 							nodeTypes={nodeTypes}
@@ -1642,9 +1642,9 @@ function CanvasInner({
 							onNodesChange={onNodesChange}
 							// A click with a few px of hand jitter is a click, not a drag:
 							// below 6px nothing moves, the dock stays and the card never
-							// shows the grab state.
+							// shows the grab state (a click on a card fires unless a drag
+							// moved it).
 							nodeDragThreshold={6}
-							nodeClickDistance={6}
 							onNodeClick={onNodeClick}
 							onPaneClick={onPaneClick}
 							onNodeDragStart={onNodeDragStart}

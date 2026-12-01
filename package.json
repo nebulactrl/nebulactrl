@@ -4,9 +4,10 @@
 	"license": "AGPL-3.0-only",
 	"workspaces": ["apps/*", "packages/*"],
 	"overrides": {
+		"cross-spawn": "7.1.2",
 		"js-yaml": "4.3.2"
 	},
 	"devDependencies": {
-		"knip": "6.46.1"
+		"knip": "6.48.0"
 	}
 }
