@@ -34,7 +34,7 @@
 		"@xyflow/react": "13.0.3",
 		"class-variance-authority": "0.7.1",
 		"cn": "0.5.2",
-		"lucide-react": "1.78.0",
+		"lucide-react": "1.79.0",
 		"motion": "^14.14.0",
 		"qrcode-generator": "2.0.4",
 		"react": "19.3.1",
