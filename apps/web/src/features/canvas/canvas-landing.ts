@@ -37,7 +37,7 @@ interface Fittable {
 	getInternalNode(id: string): { measured: { width?: number } } | undefined;
 	fitView(options: {
 		nodes: { id: string }[];
-		padding: number;
+		padding: `${number}%`;
 		maxZoom: number;
 		duration: number;
 	}): unknown;
@@ -57,7 +57,8 @@ export function fitWhenMeasured(
 	if (node?.measured.width) {
 		void flow.fitView({
 			nodes: [{ id: nodeId }],
-			padding: 0.25,
+			// 10% per side: xyflow 13 reads a bare number as pixels.
+			padding: "10%",
 			maxZoom: 1,
 			duration,
 		});

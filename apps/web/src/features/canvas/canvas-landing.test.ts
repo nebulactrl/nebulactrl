@@ -54,7 +54,7 @@ describe("fitWhenMeasured", () => {
 
 	const options = (id: string, duration: number) => ({
 		nodes: [{ id }],
-		padding: 0.25,
+		padding: "10%",
 		maxZoom: 1,
 		duration,
 	});

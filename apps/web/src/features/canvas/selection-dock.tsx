@@ -1,4 +1,4 @@
-import { useStoreApi } from "@xyflow/react";
+import { useReactFlowStoreApi } from "@xyflow/react";
 import {
 	EllipsisIcon,
 	PanelRightOpenIcon,
@@ -59,7 +59,7 @@ function useDockPlacement(
 	rightInset: number,
 	dockWidth: number,
 ) {
-	const store = useStoreApi();
+	const { nodesStore, viewportStore } = useReactFlowStoreApi();
 	const ref = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {
 		const el = ref.current;
@@ -84,7 +84,8 @@ function useDockPlacement(
 			};
 		};
 		const place = () => {
-			const { nodeLookup, transform, width, height } = store.getState();
+			const { nodeLookup } = nodesStore.getState();
+			const { transform, width, height } = viewportStore.getState();
 			const node = nodeLookup.get(serviceId);
 			if (!node || node.dragging) {
 				if (last !== "hidden") el.style.visibility = "hidden";
@@ -113,8 +114,13 @@ function useDockPlacement(
 			el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
 		};
 		place();
-		return store.subscribe(place);
-	}, [store, serviceId, rightInset, dockWidth]);
+		const unsubscribeNodes = nodesStore.subscribe(place);
+		const unsubscribeViewport = viewportStore.subscribe(place);
+		return () => {
+			unsubscribeNodes();
+			unsubscribeViewport();
+		};
+	}, [nodesStore, viewportStore, serviceId, rightInset, dockWidth]);
 	return ref;
 }
 

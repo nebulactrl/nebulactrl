@@ -1,4 +1,4 @@
-import { useReactFlow, useStore } from "@xyflow/react";
+import { useReactFlow, useViewportStore } from "@xyflow/react";
 import { memo, useCallback } from "react";
 import { ZoomToolbar } from "#/components/canvas/zoom-toolbar";
 
@@ -20,7 +20,9 @@ export const CanvasZoomToolbar = memo(function CanvasZoomToolbar({
 	onShortcuts(): void;
 }) {
 	const rf = useReactFlow();
-	const percent = useStore((state) => Math.round(state.transform[2] * 100));
+	const percent = useViewportStore((state) =>
+		Math.round(state.transform[2] * 100),
+	);
 	const zoomIn = useCallback(() => void rf.zoomIn({ duration: 200 }), [rf]);
 	const zoomOut = useCallback(() => void rf.zoomOut({ duration: 200 }), [rf]);
 	const zoomReset = useCallback(
