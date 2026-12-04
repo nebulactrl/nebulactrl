@@ -27,7 +27,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
@@ -49,7 +49,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: fix
@@ -72,7 +72,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: fix
@@ -100,7 +100,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: fix
@@ -123,7 +123,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
@@ -144,7 +144,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: fix
@@ -165,7 +165,7 @@ updates:
     schedule:
       interval: daily
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
