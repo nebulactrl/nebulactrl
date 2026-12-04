@@ -1,0 +1,6 @@
+rules:
+  # .github/dependabot.yml waits 3 days for a new release (zizmor's default
+  # floor is 7); security updates skip the cooldown.
+  dependabot-cooldown:
+    config:
+      days: 3
