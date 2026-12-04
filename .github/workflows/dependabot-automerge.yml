@@ -1,6 +1,6 @@
 # Turns on auto-merge for a Dependabot pull request that only carries patch updates
 # from the groups in AUTOMERGE_GROUPS (.github/dependabot.yml): GitHub Actions, Docker
-# and Compose images and Bun development dependencies, each released at least 7 days
+# and Compose images and Bun development dependencies, each released at least 3 days
 # ago (the cooldown). GitHub squash-merges it once the required checks of the main
 # ruleset pass. An ungrouped patch update counts too when the pull request's ecosystem
 # and directory have their *-patch group in AUTOMERGE_GROUPS: Dependabot leaves an
