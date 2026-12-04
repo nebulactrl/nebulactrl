@@ -20,7 +20,7 @@ x-agent: &agent
 
 services:
   postgres:
-    image: postgres:17
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_DB: nebulactrl
