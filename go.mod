@@ -30,7 +30,7 @@ require (
 	github.com/moby/moby/api v1.57.0
 	github.com/moby/moby/client v0.6.3
 	github.com/modelcontextprotocol/go-sdk v1.9.0
-	github.com/monperrus/crawler-user-agents v1.79.0
+	github.com/monperrus/crawler-user-agents v1.86.0
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/oschwald/maxminddb-golang/v2 v2.9.1
 	github.com/pelletier/go-toml/v2 v2.4.3
