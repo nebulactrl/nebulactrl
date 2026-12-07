@@ -54,7 +54,7 @@
 		"@playwright/test": "1.65.2",
 		"@tailwindcss/vite": "4.3.5",
 		"@tanstack/router-cli": "1.168.1",
-		"@tanstack/router-plugin": "1.169.0",
+		"@tanstack/router-plugin": "1.170.0",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/jest-dom": "8.0.0",
 		"@testing-library/react": "16.3.3",
