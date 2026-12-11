@@ -9,6 +9,6 @@
 		"ws": "8.23.0"
 	},
 	"devDependencies": {
-		"knip": "6.48.0"
+		"knip": "6.53.0"
 	}
 }
