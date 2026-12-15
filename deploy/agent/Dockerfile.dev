@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # the compose plugin (>= 2.24 is required, see agentprotocol.CapCompose); keep a
 # base image that does. git is for go-git fallbacks and debugging;
 # ca-certificates for TLS.
-FROM docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25
+FROM docker:29-cli@sha256:7033d6e9290fd5ef08d3844decb87257ec87670a62865d5be57f8fa10bbb3a08
 RUN apk add --no-cache git ca-certificates
 COPY --from=build /out/nebulactrl-agent /usr/local/bin/nebulactrl-agent
 ENTRYPOINT ["/usr/local/bin/nebulactrl-agent"]
