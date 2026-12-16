@@ -48,7 +48,7 @@
 		"@nebulactrl/tokens": "workspace:*"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.11",
 		"@happy-dom/global-registrator": "21.0.4",
 		"@hey-api/openapi-ts": "0.99.0",
 		"@playwright/test": "1.65.2",
