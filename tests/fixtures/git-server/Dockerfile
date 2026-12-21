@@ -1,6 +1,6 @@
 # Read-only git daemon serving /srv/git (the harness COPYs a bare `app.git` repo
 # next to this file into the build context). Anonymous clone: git://<host>/app.git
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk add --no-cache git git-daemon \
  && git config --system safe.directory '*'
 COPY app.git /srv/git/app.git
