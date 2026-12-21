@@ -89,7 +89,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # fixes published after that digest (zlib CVE-2026-4738 shipped in 1.4-r0 while
 # every 3.24 base image still carried 1.3.2), so a release never waits for a
 # new base image to clear the image scan.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="NebulaCtrl control plane" \
       org.opencontainers.image.description="Self-hosted Docker-native PaaS control plane" \
