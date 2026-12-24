@@ -91,7 +91,7 @@ services:
   # fresh random security.toml, so the volume servers accept writes only with a token the master
   # signed (a client that can reach port 8080 cannot store or overwrite data directly).
   seaweedfs:
-    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     restart: unless-stopped
     environment:
       NEBULACTRL_S3_ADMIN_KEY: ${NEBULACTRL_S3_ADMIN_KEY:?set NEBULACTRL_S3_ADMIN_KEY in .env}
