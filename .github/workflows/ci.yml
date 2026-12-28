@@ -195,7 +195,7 @@ jobs:
           go test -count=1 -cover -coverpkg=./... "${pkgs[@]}" -args -test.gocoverdir="$PWD/covdata"
           go tool covdata textfmt -i=covdata -o coverage.out
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: coverage.out
           flags: go
@@ -242,7 +242,7 @@ jobs:
             sed -i -E "s#^SF:#SF:packages/$pkg/#" "packages/$pkg/coverage/lcov.info"
           done
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: packages/dither/coverage/lcov.info,packages/ascii/coverage/lcov.info,packages/tokens/coverage/lcov.info,packages/docs/coverage/lcov.info
           flags: web
@@ -285,7 +285,7 @@ jobs:
       # Bun writes lcov paths relative to apps/web; make them repository paths.
       - run: sed -i -E 's#^SF:#SF:apps/web/#; s#^SF:apps/web/\.\./\.\./#SF:#' coverage/lcov.info
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: apps/web/coverage/lcov.info
           flags: web
@@ -343,7 +343,7 @@ jobs:
           ./tests/run.sh smoke -v -cover -coverpkg=./... -args -test.gocoverdir="$PWD/covdata-smoke"
           go tool covdata textfmt -i=covdata-smoke -o smoke-coverage.out
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: smoke-coverage.out
           flags: smoke
