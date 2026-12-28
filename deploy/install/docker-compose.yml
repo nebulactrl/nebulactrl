@@ -138,7 +138,7 @@ services:
   # Built-in image registry (CNCF Distribution): one repository prefix per team. It waits
   # for the control plane to publish the public half of its token-signing key.
   registry:
-    image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
+    image: registry:3.1.5@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586
     # The registry's own name is part of the contract with the agent: pkg/agentprotocol RegistryContainerName
     # (the garbage collector runs in this container; deploy/install/embed_test.go asserts it).
     container_name: nebulactrl-registry-1
